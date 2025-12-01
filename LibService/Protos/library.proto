@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+option csharp_namespace = "LibService";
+
+package library;
+
+service LibraryStats {
+  rpc GetMostBorrowedBooks (MostBorrowedRequest) returns (MostBorrowedResponse);
+  rpc GetTopBorrowers      (TopBorrowersRequest)  returns (TopBorrowersResponse);
+  rpc GetReadingPace       (ReadingPaceRequest)   returns (ReadingPaceResponse);
+  rpc GetRelatedBooks      (RelatedBooksRequest)  returns (RelatedBooksResponse);
+}
+
+message MostBorrowedRequest {
+  int32 top = 1;
+}
+
+message MostBorrowedBookDto {
+  int32 bookId = 1;
+  string title = 2;
+  int32 borrowCount = 3;
+}
+
+message MostBorrowedResponse {
+  repeated MostBorrowedBookDto books = 1;
+}
+
+message TopBorrowersRequest {
+  string from = 1; // ISO date
+  string to   = 2; // ISO date
+  int32 top   = 3;
+}
+
+message BorrowerDto {
+  int32 userId = 1;
+  string name  = 2;
+  int32 borrowedCount = 3;
+}
+
+message TopBorrowersResponse {
+  repeated BorrowerDto borrowers = 1;
+}
+
+message ReadingPaceRequest {
+  int32 userId = 1;
+}
+
+message ReadingPaceResponse {
+  int32 userId = 1;
+  double pagesPerDay = 2;
+}
+
+message RelatedBooksRequest {
+  int32 bookId = 1;
+}
+
+message RelatedBookDto {
+  int32 bookId = 1;
+  string title = 2;
+  int32 coBorrowCount = 3;
+}
+
+message RelatedBooksResponse {
+  repeated RelatedBookDto books = 1;
+}
