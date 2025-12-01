@@ -25,7 +25,7 @@
             {
                 _logger.LogInformation("Database already seeded.");
                 return;
-            }
+            }           
 
             var user1 = new User { Name = "Alice" };
             var user2 = new User { Name = "Bob" };
